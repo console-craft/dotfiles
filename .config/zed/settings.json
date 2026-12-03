@@ -34,21 +34,7 @@
     "blinking": "on",
     "font_weight": 100.0,
   },
-  "ssh_connections": [
-    {
-      "host": "thinkpad-t480",
-      "username": "ovi",
-      "args": [],
-      "projects": [
-        {
-          "paths": ["/home/ovi/Projects"],
-        },
-        {
-          "paths": ["/home/ovi/Projects/console-craft/skill-issues-presentation"],
-        },
-      ],
-    },
-  ],
+  "ssh_connections": [],
   "agent_servers": {
     "opencode-v2": {
       "favorite_config_option_values": {

@@ -207,13 +207,15 @@
             ]
           },
           {
-            "description": "Ctrl+A/C/X/V -> Cmd+A/C/X/V except in WezTerm; Ctrl+Shift+C/V untouched everywhere",
+            "description": "Ctrl+A/C/X/V -> Cmd+A/C/X/V except in WezTerm, Rex, and T3 Code; Ctrl+Shift+C/V untouched everywhere",
             "manipulators": [
               {
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^com\\.github\\.wez\\.wezterm$"
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.superlogical\\.rex$",
+                      "^com\\.t3tools\\.t3code$"
                     ],
                     "type": "frontmost_application_unless"
                   }
@@ -240,7 +242,9 @@
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^com\\.github\\.wez\\.wezterm$"
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.superlogical\\.rex$",
+                      "^com\\.t3tools\\.t3code$"
                     ],
                     "type": "frontmost_application_unless"
                   }
@@ -267,7 +271,9 @@
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^com\\.github\\.wez\\.wezterm$"
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.superlogical\\.rex$",
+                      "^com\\.t3tools\\.t3code$"
                     ],
                     "type": "frontmost_application_unless"
                   }
@@ -294,7 +300,9 @@
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^com\\.github\\.wez\\.wezterm$"
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.superlogical\\.rex$",
+                      "^com\\.t3tools\\.t3code$"
                     ],
                     "type": "frontmost_application_unless"
                   }
