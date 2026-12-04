@@ -1,0 +1,4 @@
+[core]
+	pager = hunk pager
+[diff]
+	context = 1000

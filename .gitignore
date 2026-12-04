@@ -1,14 +1,1 @@
-# macOS
 .DS_Store
-
-# OpenCode installed dependencies and disposable runtime files
-/.config/opencode/node_modules/
-/.config/opencode/*.log
-/.config/opencode/*.tmp
-
-# OpenCode local service credentials
-/.config/opencode/service.json
-
-# Local planning notes and visual-changes development checks
-/docs/
-/skills/visual-changes/tests/

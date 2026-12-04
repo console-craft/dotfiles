@@ -1,0 +1,6 @@
+# Merge these settings into the locally selected tool defaults.
+[settings]
+idiomatic_version_file_enable_tools = ["node", "bun", "pnpm"]
+
+[tool_alias]
+pnpm = "npm:pnpm"

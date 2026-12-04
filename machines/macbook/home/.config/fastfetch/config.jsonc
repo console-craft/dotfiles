@@ -1,0 +1,136 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "padding": {
+      "top": 1,
+      "left": 1
+    },
+    "color": {
+      "1": "blue",
+      "2": "blue"
+    }
+  },
+  "display": {
+    "separator": " -> "
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "outputColor": "90"
+    },
+    {
+      "type": "custom",
+      "format": "{#1} SYSTEM{#}:"
+    },
+    {
+      "type": "custom",
+      "format": ""
+    },
+    {
+      "type": "os",
+      "key": "OS",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "kernel",
+      "key": "Kernel",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "uptime",
+      "key": "Uptime",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "custom",
+      "format": ""
+    },
+    {
+      "type": "custom",
+      "format": "{#1} SOFTWARE:{#}"
+    },
+    {
+      "type": "custom",
+      "format": ""
+    },
+    {
+      "type": "wm",
+      "key": "Window Manager",
+      "keyColor": "green"
+    },
+    {
+      "type": "terminal",
+      "key": "Terminal",
+      "keyColor": "green"
+    },
+    {
+      "type": "terminalfont",
+      "key": "Terminal Font",
+      "keyColor": "green"
+    },
+    {
+      "type": "shell",
+      "key": "Shell",
+      "keyColor": "green"
+    },
+    {
+      "type": "editor",
+      "key": "Editor",
+      "keyColor": "green"
+    },
+    {
+      "type": "colors",
+      "key": "Colors",
+      "symbol": "circle",
+      "keyColor": "green"
+    },
+    {
+      "type": "custom",
+      "format": ""
+    },
+    {
+      "type": "custom",
+      "format": "{#1}󰌢 HARDWARE{#}:"
+    },
+    {
+      "type": "custom",
+      "format": ""
+    },
+    {
+      "type": "host",
+      "key": "PC",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "cpu",
+      "key": "CPU",
+      "temp": true,
+      "keyColor": "cyan"
+    },
+    {
+      "type": "cpuusage",
+      "key": "CPU Usage",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "memory",
+      "key": "Memory",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "disk",
+      "key": "Disk {#1}{#keys}{#}({1})",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "battery",
+      "key": "Battery",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "poweradapter",
+      "key": "Power",
+      "keyColor": "cyan"
+    }
+  ]
+}
