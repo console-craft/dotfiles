@@ -4,8 +4,9 @@ Use the requested workflow and confirm the target machine and scope from the
 task and available evidence. Read [README.md](README.md), then the applicable
 common, platform, and machine guidance. These are decision aids. Apply
 judgment to each setting, including when a machine role calls for a different
-tool or owner. Preserve the existing work WSL symlinks and their layout on
-`main` until a separate migration is authorized.
+tool or owner. Preserve the [legacy layout](https://github.com/console-craft/dotfiles/tree/legacy-dotfiles)
+and the existing work WSL symlinks until a separate environment migration is
+authorized.
 
 ## Audit
 

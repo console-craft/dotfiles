@@ -1,9 +1,10 @@
 # Work WSL
 
-The work WSL environment still depends on symlinks into the legacy layout on
-`main`. Keep that checkout on `main` and preserve its active targets.
-This redesign branch serves as guidance for a future, separately authorized
-migration.
+The work WSL checkout tracks
+[`legacy-dotfiles`](https://github.com/console-craft/dotfiles/tree/legacy-dotfiles)
+at its existing location. The existing symlinks still resolve in that layout.
+Keep that checkout on `legacy-dotfiles` until a separate WSL environment
+migration is authorized. Use `main` for the agent-first references.
 
 Use the Linux guidance to distinguish WSL behavior from settings owned by
 Windows or managed by work. Before a future migration, inventory the links
