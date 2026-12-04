@@ -1,9 +1,26 @@
 # ThinkPad
 
-The ThinkPad is the primary development and agent host: an always-on, headless
-Ubuntu Server machine. A development account owns workspaces and user services;
-administration and recovery belong to a separate account. Start with the
-[common preferences](../../common/README.md) and [Linux guidance](../../platforms/linux/README.md).
+The ThinkPad is the primary development and agent host: headless Ubuntu Server
+running on AC with the lid closed. A development account owns workspaces and
+user services; administration and recovery belong to a separate account.
+Start with the [common preferences](../../common/README.md) and
+[Linux guidance](../../platforms/linux/README.md).
+
+## Headless operation
+
+- The administrator configures logind to ignore lid events on battery,
+  external power, and when docked, and to take no action on idle. The sleep,
+  suspend, hibernate, hybrid sleep, and suspend-then-hibernate targets are
+  masked. Check those effective policies before relying on lid-closed access.
+- Use the development account's systemd user manager with lingering. Enable
+  T3 Code, the XFCE relay, rootless Docker, and the Rex **socket** at boot.
+  Rex itself is socket-activated; Sway, harnesses, and browser previews start
+  on demand. A graphical or SSH login is not needed to start the user manager.
+- After an authorized reboot, compare boot service activation times with the
+  first login. From a separate client, verify private connectivity and SSH.
+  Exercise a fresh T3 worker for each harness in scope, a Rex command, the
+  rootless Docker endpoint, and the relevant browser or desktop paths.
+  For desktop checks, stream and interact from the remote client.
 
 ## Development environment
 
@@ -14,38 +31,45 @@ administration and recovery belong to a separate account. Start with the
 | uv | Python interpreters, project environments, and isolated tools. The development account's `python` and `python3` lead to uv-managed Python; Ubuntu tools retain their system Python. |
 | rustup | Rust and Cargo, with project toolchain overrides where declared. |
 | Native or upstream installers | T3 Code, Codex, Claude Code, Rex, and the current user-local Hunk installation. |
-| Docker packages and user service | Rootless Docker for development, with Compose and Buildx. The system daemon and socket are inactive in this setup. |
+| Docker packages and user service | Rootless Docker for development, with Compose and Buildx. |
 
-Use the project's declared versions and lockfiles. The ThinkPad currently uses
-mise's default `aqua:pnpm/pnpm` backend and selects Java through mise. The MacBook's
-npm-backed pnpm and macOS-registered JDK are local compatibility choices.
-Keep package verification enabled and treat any existing package-specific
-exception as local.
+Use the project's declared versions and lockfiles. The ThinkPad uses mise's
+default `aqua:pnpm/pnpm` backend and mise-managed Java. Keep artifact
+verification enabled and treat any package-specific exception as local.
 
 Zsh, Oh My Zsh, and Starship provide the interactive shell. Use the Linux
-[`.zshenv` reference](../../platforms/linux/home/.zshenv) for early paths. T3's
-user service supplies mise shims, the user bin, and Cargo's bin in its own
-environment. Bare Bash with a minimal inherited PATH does not pick those up
-from Zsh. Check command precedence and project version selection from a fresh
-shell and the worker or service that actually runs the command.
+[`.zshenv` reference](../../platforms/linux/home/.zshenv) for early paths.
+Set the T3 service PATH explicitly: user bin first, then mise shims,
+Cargo and Go bins, then system paths. This works independently of shell
+startup, including direct execution and non-interactive Bash. Check
+resolution and versions in a fresh shell and in an actual T3 worker.
+Run from the project directory so the shims see its pins; use `mise exec`
+from there when the launcher cannot inherit the shims.
 
 Keep the [Neocraft configuration](https://github.com/console-craft/nvim-neocraft)
 linked directly at `~/.config/nvim`. Use mise's Neovim and its Node and
-Tree-sitter tools, with the isolated uv Python provider. The accepted baseline
-passed the Python and Tree-sitter checks and recorded a deferred
-`FileExplorer` startup error.
+Tree-sitter tools, with the isolated uv Python provider. Check startup,
+provider health, and a Tree-sitter parser from the editor actually in use.
+
+Use the Docker CLI's `rootless` context pointing at the development account's
+`$XDG_RUNTIME_DIR/docker.sock`. A client that needs a direct endpoint should
+use that same socket. The administrator owns system prerequisites (`uidmap`,
+subordinate UID/GID ranges, and rootless Docker packages); the development
+account owns the rootless user service. Verify the resolved endpoint and
+`rootless` under `docker info` security options from the real runner, then
+check Compose and Buildx. The system daemon and socket stay off unless
+explicitly opted in for a separate need; do not fall back to them.
 
 ## Appearance and review
 
 Keep the [shared Starship palette](../../common/home/.config/starship.toml)
 and [bat theme](../../common/home/.config/bat/config). The ThinkPad prompt
-adds the runtime hostname over SSH so a remote shell is recognizable;
-leave that module conditional. The local bat config also enables italics.
-Use the [ThinkPad Hunk preferences](home/.config/hunk/config.toml) for automatic
-layout and the built-in GitHub dark theme. The MacBook's split review,
-Gruvcraft theme, and larger Git diff context stay with its references.
-Interactive Zsh and the non-interactive runner reach the same Hunk
-installation through different PATH entries.
+adds the runtime hostname over SSH; leave that module conditional. The local
+bat config enables italics. The [Hunk reference](home/.config/hunk/config.toml) records the
+observed automatic layout and GitHub dark theme. Neocraft has its own
+Gruvcraft dark preset. For desktop terminal and editor appearance, follow
+the app and client in use; the MacBook profiles are not host-wide defaults.
+The [shared T3 Code import](../../common/README.md#appearance) is optional.
 
 ## Agent work and skills
 
@@ -64,9 +88,7 @@ the administrator.
 
 Link personal skills individually in `~/.agents/skills/` for OpenCode and
 Codex. Expose the intended subset in `~/.claude/skills/` through individual
-links. Inspection found individual personal links in the shared directory;
-Claude Code links to a subset of those entries. Treat the subset as the
-observed installation and verify discovery in each harness when changing it.
+links. Verify discovery in each harness when changing it.
 Rex and Playwright CLI have upstream-managed skill directories; screen-relay's
 skill links to its installed package. Superpowers and Ponytail are
 harness-managed plugins. Shared workflow guidance assigns intent preflight
@@ -91,36 +113,46 @@ serially, and use native search or defer if rate-limited.
   Adapt the [shared Rex bindings](../../common/home/.config/rex/init.lua)
   to the client.
 - Use T3's collaborative browser for visual development and Playwright CLI
-  for repeatable test and debug sessions. The
-  [Playwright CLI reference](home/.playwright/cli.config.json) selects managed
-  Chromium with its sandbox enabled. Ubuntu's administrator owns the browser
-  confinement profiles. Keep host restrictions enabled and verify Chromium
-  sandboxing from the actual runner after browser or host policy changes.
+  for repeatable test and debug sessions. On Ubuntu, the administrator uses
+  T3's supported `browser setup` for its managed headless browser's AppArmor
+  setup, with a separate, narrow profile for Playwright's managed Chromium and
+  headless shell. The [Playwright reference](home/.playwright/cli.config.json)
+  enables the Chromium sandbox. Keep Ubuntu's global user-namespace
+  restrictions and Chromium's renderer sandbox on. After changes, exercise
+  both T3 preview/render and Playwright from the actual service runner; verify
+  the expected AppArmor scopes and renderer isolation (PID namespaces and
+  seccomp).
 - Screen-relay runs a persistent virtual XFCE/X11 desktop and offers
   Sway/Wayland as an on-demand user service. Neither requires a physical
   graphical login. Use relay sessions for screenshots, input, and shared
-  viewing; keep viewer access private. Use a React inspection tool or
-  native accessibility tooling on demand when ordinary browser or desktop
-  controls cannot observe what the task needs.
+  viewing; keep viewer access private.
+- T3 and Playwright cover ordinary browser work, and screen-relay covers
+  ordinary desktop input. Use Vercel Labs'
+  [agent-browser](https://github.com/vercel-labs/agent-browser)
+  on demand for [React component internals and re-render diagnostics](https://agent-browser.dev/react).
+  Use [computer-use-linux](https://github.com/agent-sh/computer-use-linux)
+  alongside screen-relay for AT-SPI inspection, verified edits, and semantic
+  actions in native apps that expose accessible controls. Stage a verified
+  upstream release in task-local scratch with its state and any harness
+  registration scoped to the task. Stop its processes and remove the scratch
+  install when finished. Neither needs a global install or an always-on service.
 
 ## Maintenance and recovery
 
-Persistent services use the development account's systemd user manager with
-lingering. T3 Code, XFCE, rootless Docker, and the Rex socket are available
-at boot; the socket activates Rex on demand. Harnesses, browser previews,
-and Sway start when needed. Check boot recovery from a separate client and
-verify that services came up before login. The reboot baseline exercised all
-three T3 harnesses, Rex command execution, rootless Docker, T3 browser preview,
-sandboxed Playwright, XFCE viewing, and Sway application launch. The reboot
-checks did not cover SSH authentication or XFCE viewing from a separate
-client, Zed reconnection, or end-to-end Sway streaming.
+**APT.** The development account has no general administrative access.
+Operator can invoke one administrator-owned, no-argument maintenance wrapper
+non-interactively, only for specifically authorized runs. It requires a
+successful package index refresh before upgrade, allows required new
+dependencies, preserves modified dpkg and ucf configuration, and respects
+APT's native locks. The grant permits no argument overrides, arbitrary sudo
+or APT commands, package removals, repair, or reboot. Report lock contention,
+possible service restarts or disruptions, and any reboot requirement to the
+administrator. Leave repair and reboot decisions to them.
 
-The development account has no general administrative access. Coordinate
-bounded package maintenance only when authorized. Preserve locally managed
-configuration, report service disruption or a required reboot, and leave
-repair and reboot decisions to the administrator. Drain queued work, save
-interactive state, and quiesce writers before major maintenance or a
-full-environment checkpoint. The administrator takes manual Timeshift
-checkpoints to removable storage, including both account homes, and restores
-normal services afterward. Verify recovery separately. The backup disk is
-independent of normal boot; keep recovery media and snapshots private.
+**Timeshift.** The administrator manually takes monthly full-environment
+checkpoints to removable storage, including both account homes. Routine
+checkpoints can run live during an idle period. For an important recovery
+checkpoint, quiescing application writers is an extra precaution: finish
+active work, save interactive state, and restore service availability
+afterward. Verify recovery separately. Keep the backup disk independent of
+normal boot and keep recovery media and snapshots private.

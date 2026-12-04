@@ -6,19 +6,20 @@ local usage before applying them to another machine.
 ## Tool ownership
 
 - Use the platform package manager for native utilities, libraries, and build
-  dependencies. Where adopted, prefer mise for supported runtimes and standalone
-  developer tools. Check the project's version files and lockfiles; machine
-  defaults apply outside projects that declare their own versions. Check version
-  file support before assuming a shell or runner honors a project pin.
+  dependencies. Prefer mise for Node.js, Bun, pnpm, Go, Neovim, and other
+  supported development tools. Give each command on PATH a clear owner and
+  preserve platform-specific choices where tools depend on them.
+- Honor project version files and lockfiles. Machine defaults are for work
+  outside projects that declare their own versions. Verify that both the
+  interactive shell and the actual runner honor the project's version files.
 - Use uv for Python interpreters, project environments, and isolated tools.
   Prefer `uv add`, `uv run`, `uvx` and `uv tool install`. Use
   `python -m pip` when pip is specifically required.
 - Use rustup for Rust toolchains and Cargo. Project toolchain files govern
   projects that carry them.
-- Give each command on PATH a clear owner. A native package may still bring
-  a dependency runtime for its own use. Check command resolution and existing
-  consumers before retiring an older installation. Keep artifact verification
-  enabled when changing a backend or installer.
+- A native package may bring a runtime for its own use. Check command
+  resolution and existing consumers before retiring an older installation.
+  Keep artifact verification enabled when changing a backend or installer.
 - Keep project tooling such as Vite+, ESLint, and Prettier in the project when
   it declares them. Machine-wide utilities can have a separate owner.
 
@@ -41,12 +42,27 @@ local usage before applying them to another machine.
   and Hunk's appearance and layout are machine preferences.
 
 The [shell reference](home/.zshrc) assumes the machine has already made its
-tool paths visible. Both machines use the same [Starship palette](home/.config/starship.toml)
-and [bat theme](home/.config/bat/themes/gruvbox-material.tmTheme). The terminal
-client needs a Nerd Font for prompt glyphs. Rebuild bat's theme cache after
-installing or changing a custom theme. The shared [Rex key bindings](home/.config/rex/init.lua)
-come from matching configs on both machines; check modifiers on the actual
-client and keep connection settings in Rex.
+tool paths visible. Use the shared [Rex key bindings](home/.config/rex/init.lua)
+with modifiers that work on the actual client. Keep connection settings in Rex.
+
+## Appearance
+
+The [Gruvbox Starship palette](home/.config/starship.toml) and
+[Gruvbox Material bat theme](home/.config/bat/themes/gruvbox-material.tmTheme)
+are shared. Use a Nerd Font in the terminal client for prompt glyphs and
+rebuild bat's theme cache after changing its theme. Neocraft owns its own
+Gruvcraft colorscheme. Terminal, editor, and Hunk presets can differ by
+machine; see the [MacBook](../machines/macbook/README.md#appearance-and-review)
+and [ThinkPad](../machines/thinkpad/README.md#appearance-and-review) choices.
+
+[Gruvcraft for T3 Code](appearance/t3code-gruvcraft.json) is an optional,
+light/dark JSON import for the stock desktop and web UI. Import it from
+**Settings → Appearance → Themes**. It sets UI colors, dark Markdown and
+diff tints, and terminal default colors. The dark CSS uses app selectors
+that can change between releases; verify the appearance when importing.
+The separate [patch-t3code skill](https://github.com/console-craft/skills/blob/main/skills/patch-t3code/SKILL.md)
+owns the optional custom-build workflow for syntax highlighting and the
+terminal ANSI palette.
 
 ## Agent and remote workflows
 

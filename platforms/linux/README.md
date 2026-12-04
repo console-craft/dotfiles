@@ -1,11 +1,11 @@
 # Linux
 
-Use the distribution's package manager for native tools and libraries. Inspect
-PATH, login startup, and the actual owners of Python, Rust, and project
-runtimes before choosing which common preferences to apply. On Debian-family
-systems, the packaged commands for bat and fd may be named `batcat` and
-`fdfind`. The shared shell reference expects `bat` and `fd`; check whether
-local wrappers or links already provide those names before adding anything.
+Use the distribution's package manager for native tools and libraries and
+follow the [common tool ownership](../../common/README.md#tool-ownership)
+for development runtimes. Inspect PATH, login startup, and existing tool
+owners before changing them. On Debian-family systems, the packaged commands
+may be named `batcat` and `fdfind`. The shared shell reference expects `bat`
+and `fd`; check for existing wrappers or links before adding them.
 
 For Zsh with mise, uv, and rustup, the [early PATH reference](home/.zshenv)
 makes the account's tools visible without an interactive prompt. Adjust its

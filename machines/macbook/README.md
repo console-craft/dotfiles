@@ -16,21 +16,26 @@ this machine's choices.
 | Application or upstream installer | Codex, T3 Code, Rex, Zed, WezTerm, Tailscale, Docker Desktop, and their app-managed settings and updates. |
 
 The [mise reference](home/.config/mise/config.toml) records the package
-manager backend and version-file support. Keep the working local tool
-selections and project declarations. The npm backend for pnpm is intentional:
-it was adopted after release attestation checks failed through the previous
-backend. Keep verification enabled. Leave Vite+ project-local. Neocraft uses
+manager backend and version-file support. Keep the npm backend for pnpm:
+it is the tested path with release verification enabled. Honor
+project declarations and leave Vite+ project-local. Neocraft uses
 mise's Neovim executable and Node provider, uv's Python provider, and its
 direct configuration symlink. Mermaid preview is optional and requires a
 separate renderer when needed.
+
+## Appearance and review
 
 Use Hunk for interactive Git paging and split review. The [local Git
 reference](home/.gitconfig) contains the Hunk settings to merge with common
 Git preferences when Hunk is available, including the MacBook's expanded
 diff context. Use the [shared Rex bindings](../../common/home/.config/rex/init.lua).
-The [MacBook home references](home) include WezTerm, Zed appearance and
-editor preferences, Hunk's Gruvcraft theme, and selected btop and Fastfetch
-display settings.
+The [WezTerm profile](home/.wezterm.lua) uses Gruvbox Dark Soft; the
+[Zed profile](home/.config/zed/settings.json) follows system appearance
+with Gruvcraft Light Soft and Dark Soft. [Hunk](home/.config/hunk/config.toml)
+uses its own Gruvcraft theme. Keep these profiles with their respective
+apps; the [T3 Code import](../../common/README.md#appearance) is separate.
+The [MacBook home references](home) also include btop and Fastfetch display
+settings.
 
 ## Agents and remote work
 
