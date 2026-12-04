@@ -17,9 +17,11 @@ and project pins from the actual runner as well as a fresh shell.
 
 Check the terminal and clipboard context. Use icon-free eza output on
 `TERM=linux`. The shared zsh file can use `wl-copy` on Wayland, `xclip`
-on X11, or `clip.exe` where WSL exposes the Windows clipboard. Over SSH or
-without a clipboard helper, `ff` still prints the selected paths. Verify
-interactive and non-interactive shells separately.
+on X11, or `clip.exe` where WSL exposes the Windows clipboard. Without a
+clipboard helper, `ff` still prints the selected paths. The
+[ThinkPad uses OSC 52](../../machines/thinkpad/README.md#remote-clipboard)
+for terminal clipboard transport. Verify direct terminal output as well as
+file redirection, pipelines, and command substitution.
 
 Read the role guidance for the [ThinkPad](../../machines/thinkpad/README.md)
 or [work WSL](../../machines/work-wsl/README.md) before adapting Linux settings.

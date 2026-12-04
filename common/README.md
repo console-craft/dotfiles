@@ -31,8 +31,10 @@ local usage before applying them to another machine.
 - Use ripgrep for text search, fd for file discovery, eza for listings, bat
   for highlighted files and help, fzf for selection and previews, and zoxide
   for directory jumping. On a Linux virtual console, use icon-free listings.
-  The zsh reference includes `ff`, which prints selected paths and copies
-  them when a local clipboard command is available.
+  The zsh reference includes `ff`: successful selections print only paths
+  when stdout is redirected, piped, or captured. At an interactive terminal,
+  it also copies to a local clipboard when available. Cancelling leaves
+  stdout empty and returns the picker's status.
 - Prefer `main` for newly initialized Git repositories, rebase on pull,
   reuse recorded conflict resolutions, and use patience diffs with moved
   lines highlighted. Merge the portable [Git preferences](home/.gitconfig)

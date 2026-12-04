@@ -101,12 +101,14 @@ rules, and Codex through a trusted startup hook. Apply the personal model
 policy through each harness's existing settings. Keep the machine policy,
 provider mappings, authentication, and hook trust local.
 
-Merge the [OpenCode search preference](home/.config/opencode/opencode.json)
-into its user config. OpenCode uses TinyFish for ordinary searches; the
-native harnesses retain their native search. Use upstream keyless Exa for
-emerging tools, niche projects, alternatives, or an independent check when
-needed. Use one provider for ordinary searches, make keyless Exa calls
-serially, and use native search or defer if rate-limited.
+Merge the [OpenCode search settings](home/.config/opencode/opencode.json)
+into its user config. Keep TinyFish for ordinary OpenCode searches and the
+other harnesses' native search. The keyless `exa` server uses
+[OpenCode V2's `mcp.servers`](https://opencode.ai/docs/mcp-servers#remote)
+with OAuth off and direct tools. Verify `web_search_exa` and `web_fetch_exa`
+in the intended runner. Use Exa for emerging tools, niche projects,
+alternatives, or an independent check. Use one provider for ordinary searches,
+make keyless Exa calls serially, and use native search or defer if rate-limited.
 
 ## Remote access, browsers, and desktops
 
@@ -141,7 +143,73 @@ serially, and use native search or defer if rate-limited.
   registration scoped to the task. Stop its processes and remove the scratch
   install when finished. Neither needs a global install or an always-on service.
 
+### Remote clipboard
+
+Keep the [shared `ff` output contract](../../common/README.md#shell-git-and-development-utilities).
+Only attempt a clipboard copy in an interactive shell with stdout on a TTY.
+In a local desktop shell, use `wl-copy` or `xclip` when a display and helper
+are available. Over SSH or in Rex, bypass host clipboard helpers. For the
+terminal fallback, load `zsh/terminfo` and require `${terminfo[Ms]-}` (the OSC 52
+capability); skip the copy if it is absent. After printing the paths, check
+the TTY before either clipboard path:
+
+```zsh
+[[ -o interactive && -t 1 ]] || return 0
+```
+
+For the terminal fallback:
+
+```zsh
+local encoded
+if zmodload zsh/terminfo 2>/dev/null && [[ -n ${terminfo[Ms]-} ]]; then
+  encoded=$(print -rn -- "$selected" | base64 -w0) || return
+  printf '\033]52;c;%s\a' "$encoded"
+fi
+```
+
+Terminfo indicates support; the actual client or multiplexer still has to
+allow clipboard writes. Use synthetic paths and a private PTY to check bytes.
+
 ## Maintenance and recovery
+
+### Read-only checklist
+
+- **User units:** As the development account, check lingering and inspect
+  the effective unit and activation states:
+
+  ```sh
+  loginctl show-user "$USER" -p Linger
+  systemctl --user show -p Id -p LoadState -p UnitFileState -p ActiveState \
+    -p SubState -p Triggers -p TriggeredBy \
+    t3code.service rex.socket rex.service screen-relay-xfce.service \
+    screen-relay-sway.service docker.service
+  ```
+
+  Expect `Linger=yes` and enabled, active T3, rootless Docker, persistent XFCE,
+  and `rex.socket`. The socket triggers `rex.service`; the service is disabled
+  for boot. Sway is static, starts on demand, and can be active while in use.
+- **Runner PATH and pins:** In the actual T3 worker, run `printf '%s\n' "$PATH"`.
+  To inspect an existing same-user runner by PID, use
+  `grep -z '^PATH=' "/proc/$pid/environ" | tr '\0' '\n'` (report PATH only).
+  From a pinned project's directory in the actual runner and a fresh
+  interactive shell, check the command, owner, and version. For Node, use
+  `command -v node`, `mise which node`, `mise which --plugin node`, and
+  `node --version`; compare with the pin, preferably an installed version
+  different from the default.
+- **Rootless Docker:** In the actual runner, check `docker context show` and
+  `docker context inspect "$(docker context show)" --format '{{(index .Endpoints "docker").Host}}'`.
+  Check for `DOCKER_CONTEXT`, `DOCKER_HOST`, `DOCKER_CONFIG`, and explicit
+  client flags, which can override saved settings. If both selection
+  variables are set, check the installed CLI's resolution: `DOCKER_HOST`
+  can select `default` even with a named `DOCKER_CONTEXT`. Confirm the
+  effective endpoint matches the intended user socket before running
+  `docker info --format '{{json .SecurityOptions}}'` to look for `name=rootless`.
+  Keep endpoint values local.
+- **Client acceptance:** Local unit, listener, or Serve status does not
+  prove remote reachability, authentication, or working input. For authorized
+  acceptance, use a separate client to exercise the intended private route
+  and actual T3, Rex, SSH, browser, or desktop session. Keep connection and
+  recovery details in the private runbook.
 
 **APT.** The development account has no general administrative access.
 Operator can invoke one administrator-owned, no-argument maintenance wrapper

@@ -35,7 +35,7 @@ if (( $+commands[fzf] )); then
   source <(fzf --zsh)
 fi
 
-# Tab toggles selections. Enter prints paths and copies them when possible.
+# Tab toggles selections. Enter prints paths and can copy them at a terminal.
 ff() {
   local selected
   local -a options
@@ -44,7 +44,8 @@ ff() {
     options+=(--preview 'bat --style=numbers --color=always --line-range :500 {}')
   fi
   selected=$(fzf "${options[@]}") || return
-  print -r -- "$selected"
+  print -r -- "$selected" || return
+  [[ -o interactive && -t 1 ]] || return 0
 
   if (( $+commands[pbcopy] )); then
     print -rn -- "$selected" | pbcopy
