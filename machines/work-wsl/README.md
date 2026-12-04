@@ -11,3 +11,7 @@ and their consumers, preserve private and employer-managed settings, and
 verify the shell, tooling, and Windows integration against local
 replacements before switching any links. Keep corporate hostnames, identities,
 repositories, and network settings out of this public repository.
+
+Model, provider, and billing choices on work WSL follow employer policy.
+The personal model defaults and authorizations apply to the MacBook and
+ThinkPad.

@@ -37,24 +37,50 @@ apps; the [T3 Code import](../../common/README.md#appearance) is separate.
 The [MacBook home references](home) also include btop and Fastfetch display
 settings.
 
-## Agents and remote work
+## Standalone Codex
 
-- Codex is the local harness. Use its desktop environment and standalone CLI
-  as appropriate. In `~/.agents/skills`, symlink personal skill directories
-  from the `skills` checkout individually. For external skills, use
-  `rex skill setup --agent codex` and
-  `playwright-cli install --skills=agents --global`. Check the help for the
-  installed commands before setup and review any hook changes. Keep Codex's
-  app-managed settings and the shell's private environment loader local.
-- The [ThinkPad](../thinkpad/README.md) hosts the primary development
-  environment. The MacBook reaches it privately over Tailscale and uses T3
-  Code for remote agent work, Rex for persistent terminals, and SSH or Zed
-  for shell and editor work. Select OpenCode, Codex, or Claude Code in T3 for
-  the work at hand. Keep each connection and authentication record in its
-  owning app or private configuration. The MacBook acts as a client for
-  this workflow.
-- For a local audit, check command ownership in a fresh shell and the actual
-  Codex runner, build a small native target, and check Neovim's providers. For
-  an authorized remote check, verify the existing connection and the intended
-  remote project independently. Keep local Docker optional for work that
-  needs containers.
+Use Codex Desktop and the standalone CLI for local work. Apply the
+[shared agent guidance](../../common/agent-workflows.md) through Codex's
+native global `~/.codex/AGENTS.md`. Adapt the canonical personality and
+workflow instructions into concise global guidance with the MacBook role
+and its model policy. Consult the canonical sources when revising it.
+Keep project-specific instructions with their projects.
+
+Merge the [native model defaults](home/.codex/config.toml) into the local
+`~/.codex/config.toml`. Verify the effective model, reasoning effort, speed,
+and loaded instructions in a fresh session. The MacBook is the secondary
+development workstation for native macOS, Apple Silicon, computer use, and
+independent tasks. Persistent multi-harness orchestration lives on the ThinkPad.
+
+Symlink personal skill directories individually into `~/.agents/skills`.
+Install Superpowers through the official Codex marketplace and Ponytail
+through its upstream marketplace. Use `rex skill setup --agent codex` and
+`playwright-cli install --skills=agents --global` for their upstream-managed
+skills. Preserve Desktop's app-managed integrations, MCP settings, and
+permissions. Keep the shell's private environment loader local. Use the
+Desktop's built-in browser or Chrome integration and native macOS computer use
+for interactive work where available.
+Use Playwright CLI for repeatable browser checks. Verify capabilities in the
+intended surface since Desktop and standalone CLI tool availability can differ.
+
+### Hook maintenance
+
+Use Codex's hook review interface (`/hooks` in the CLI) to inspect the
+effective user, trusted-project, and plugin hooks. Check what each handler does, which surface
+loads it, and whether its timeout fits the job. Remove stale or proven duplicate
+handlers. Keep upstream and app-managed lifecycle hooks with their owning
+integration. Review new or changed commands through Codex's native trust
+controls and verify the relevant hook in a fresh session. Keep installed hook
+definitions and trust decisions local to the owning app or plugin.
+
+### Remote work
+
+The MacBook acts as the client for the [ThinkPad](../thinkpad/README.md).
+Use Tailscale for private reachability, T3 Code for remote agent work, Rex for
+persistent terminals, and SSH or Zed for shell and editor work. Select OpenCode,
+Codex, or Claude Code in T3 for the work at hand. Keep connection details in
+their owning app or private settings. For a local audit, check command
+ownership in a fresh shell and the actual Codex runner, build a small native
+target, and verify Neovim's providers. Check remote access against the intended
+project when the task calls for it. Keep local Docker optional for work that
+needs containers.

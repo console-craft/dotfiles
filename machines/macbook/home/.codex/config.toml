@@ -1,0 +1,4 @@
+# Model defaults to merge into the machine-local Codex configuration.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+service_tier = "fast"

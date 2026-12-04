@@ -91,11 +91,15 @@ Codex. Expose the intended subset in `~/.claude/skills/` through individual
 links. Verify discovery in each harness when changing it.
 Rex and Playwright CLI have upstream-managed skill directories; screen-relay's
 skill links to its installed package. Superpowers and Ponytail are
-harness-managed plugins. Shared workflow guidance assigns intent preflight
-to Clarify Intent, workflow sequencing to Superpowers, and implementation
-simplicity to Ponytail. OpenCode loads shared guidance through the `instructions`
-list in its global config, Claude Code through rules, and Codex through a
-trusted startup hook. Keep machine policy, auth, and hook trust local.
+harness-managed plugins.
+
+Follow the [shared agent guidance](../../common/agent-workflows.md) for
+personality, workflow composition, and personal model usage. Keep the
+ThinkPad's existing instruction loaders. OpenCode loads the shared files
+through the `instructions` array in its global config, Claude Code through
+rules, and Codex through a trusted startup hook. Apply the personal model
+policy through each harness's existing settings. Keep the machine policy,
+provider mappings, authentication, and hook trust local.
 
 Merge the [OpenCode search preference](home/.config/opencode/opencode.json)
 into its user config. OpenCode uses TinyFish for ordinary searches; the

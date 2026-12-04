@@ -66,6 +66,9 @@ terminal ANSI palette.
 
 ## Agent and remote workflows
 
+The MacBook and ThinkPad share [agent workflow guidance](agent-workflows.md)
+for personality, engineering workflow, and personal model usage.
+
 Use the same tool ownership rules for agent-launched commands. Put required
 paths in the runner's environment and verify ownership and project version
 selection there and in a fresh interactive shell. Interactive activation
