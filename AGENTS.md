@@ -13,6 +13,11 @@ tool or owner. Preserve the existing work WSL symlinks and their layout on
    owners, command resolution, and in-scope shell and agent entry points.
    Check the effective behavior as well as file contents. Keep the audit
    read-only.
+   For a project with an installed tool version that differs from the machine
+   default, run the tool's version command from the project directory in both
+   a fresh interactive shell and the actual agent runner. Compare the resolved
+   command and reported version with the project's pin. Record any path that
+   bypasses the pin or any runner you could not exercise.
 2. Compare with applicable guidance. Distinguish intentional role-specific
    differences, unwanted drift such as command shadowing or broken links, and
    discrepancies whose intent is unclear. Treat expected local paths, account

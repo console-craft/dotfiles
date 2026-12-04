@@ -11,16 +11,18 @@ this machine's choices.
 | --- | --- |
 | Homebrew and Xcode | Native utilities and libraries, SDK and clang, mise, and the macOS desktop components. Keep the macOS-registered Temurin 21 JDK for tools that discover it through `/usr/libexec/java_home`. |
 | mise | Node, Bun, npm-backed pnpm, Go, and Neovim. Select the registered Temurin JDK through mise as well. Honor project pins and use a local default outside pinned projects. |
-| uv | Python interpreters and Python tools. Use a local default supported by the machine's tools and honor the interpreters selected by projects. Keep the isolated `pynvim` provider and the local Python launcher configured by Neocraft. |
+| uv | Python interpreters and Python tools. Use a local default supported by the machine's tools and honor the interpreters selected by projects. Keep the isolated `pynvim` tool and its `pynvim-python` entry point on PATH. |
 | rustup | Rust and Cargo. This Mac installs the rustup launcher through Homebrew and gives its proxies precedence in the shell. |
 | Application or upstream installer | Codex, T3 Code, Rex, Zed, WezTerm, Tailscale, Docker Desktop, and their app-managed settings and updates. |
 
 The [mise reference](home/.config/mise/config.toml) records the package
 manager backend and version-file support. Keep the npm backend for pnpm:
 it is the tested path with release verification enabled. Honor
-project declarations and leave Vite+ project-local. Neocraft uses
-mise's Neovim executable and Node provider, uv's Python provider, and its
-direct configuration symlink. Mermaid preview is optional and requires a
+project declarations and leave Vite+ project-local. Keep the direct Neocraft
+configuration symlink. Mise supplies Neovim and the npm `neovim` package's
+`neovim-node-host`. Neovim discovers that host and uv's `pynvim-python` through
+PATH. Check both launchers in the environment that starts the editor, then
+run `:checkhealth vim.provider`. Mermaid preview is optional and requires a
 separate renderer when needed.
 
 ## Appearance and review
@@ -52,11 +54,22 @@ and loaded instructions in a fresh session. The MacBook is the secondary
 development workstation for native macOS, Apple Silicon, computer use, and
 independent tasks. Persistent multi-harness orchestration lives on the ThinkPad.
 
+Codex Desktop can launch direct commands with concrete runtime directories
+ahead of the mise shims. Use `mise exec -- <command>` from the project directory
+for mise-managed tools in that runner. Check the command's reported version
+against the project pin from the same runner. Where you control the runner's
+PATH, prefer mise shims ahead of concrete runtime directories.
+
 Symlink personal skill directories individually into `~/.agents/skills`.
 Install Superpowers through the official Codex marketplace and Ponytail
 through its upstream marketplace. Use `rex skill setup --agent codex` and
 `playwright-cli install --skills=agents --global` for their upstream-managed
-skills. Preserve Desktop's app-managed integrations, MCP settings, and
+skills. For Codex outside a Rex terminal, expose the signed CLI shipped in
+`Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex` on PATH. This Mac
+uses a link at `~/.local/bin/rex`. Check command resolution and run
+`rex skill show` from the Codex runner.
+
+Preserve Desktop's app-managed integrations, MCP settings, and
 permissions. Keep the shell's private environment loader local. Use the
 Desktop's built-in browser or Chrome integration and native macOS computer use
 for interactive work where available.

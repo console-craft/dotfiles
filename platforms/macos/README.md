@@ -12,8 +12,10 @@ Use `.zshenv` for quiet PATH setup, including mise shims for shells without
 a prompt. Reapply the intended path order in `.zprofile` after Homebrew
 shell initialization. A [Bash startup fragment](home/.bashrc) makes the same
 paths available to Bash when Bash reads that file. Keep interactive mise
-activation in `.zshrc`. GUI apps and direct command runners can inherit a
-different environment. Verify them directly after changes.
+activation in `.zshrc`. The PATH helper filters inherited paths from former
+nvm, Bun, standalone pnpm, and Vite+ installs so they cannot fill gaps in the
+active toolchain. GUI apps and direct command runners can inherit a different
+environment. Verify them directly after changes.
 
 ## Desktop
 
@@ -23,6 +25,9 @@ and JankyBorders. The launcher script opens a new WezTerm window.
 [SketchyBar](home/.config/sketchybar/sketchybarrc) tracks workspace and
 front-app changes and shows clock, volume, battery, CPU, memory, and free
 space on the writable Data volume. It uses JetBrainsMono Nerd Font.
+Create the battery item before subscribing it to wake and power-source
+events. After a reload, use `sketchybar --query battery` to check the event mask
+and confirm that a power-source change refreshes the label.
 
 [Karabiner](home/.config/karabiner/karabiner.json) provides the matching
 window and keyboard conventions. Caps Lock acts as Control when held and
