@@ -1,0 +1,7 @@
+# Merge the review preferences into the local Hunk config.
+theme = "github-dark-default"
+mode = "auto"
+line_numbers = true
+wrap_lines = false
+hunk_headers = true
+agent_notes = false

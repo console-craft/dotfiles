@@ -1,15 +1,15 @@
 # Common preferences
 
-These are the initial shared conventions. Compare them with local usage
-during an audit, especially on machines whose configurations have yet to be
-captured.
+These conventions are shared by the MacBook and ThinkPad. Compare them with
+local usage before applying them to another machine.
 
 ## Tool ownership
 
 - Use the platform package manager for native utilities, libraries, and build
-  dependencies. Use mise where adopted to select project runtimes and tools.
-  Honor project version files and lockfiles. Machine defaults are for work
-  outside projects that declare their own versions.
+  dependencies. Where adopted, prefer mise for supported runtimes and standalone
+  developer tools. Check the project's version files and lockfiles; machine
+  defaults apply outside projects that declare their own versions. Check version
+  file support before assuming a shell or runner honors a project pin.
 - Use uv for Python interpreters, project environments, and isolated tools.
   Prefer `uv add`, `uv run`, `uvx` and `uv tool install`. Use
   `python -m pip` when pip is specifically required.
@@ -36,20 +36,32 @@ captured.
   reuse recorded conflict resolutions, and use patience diffs with moved
   lines highlighted. Merge the portable [Git preferences](home/.gitconfig)
   into the local config. Keep identities, account-specific includes, signing,
-  credential helpers, and URL rewrites local.
+  credential helpers, and URL rewrites local. Both machines use
+  `core.pager = hunk pager`; set it only where Hunk is available. Diff context
+  and Hunk's appearance and layout are machine preferences.
 
 The [shell reference](home/.zshrc) assumes the machine has already made its
-tool paths visible. The Starship and bat references in [`home/.config/`](home/.config)
-use a Nerd Font for prompt glyphs and include the bat theme asset. Rebuild
-bat's theme cache after installing or changing a custom theme.
+tool paths visible. Both machines use the same [Starship palette](home/.config/starship.toml)
+and [bat theme](home/.config/bat/themes/gruvbox-material.tmTheme). The terminal
+client needs a Nerd Font for prompt glyphs. Rebuild bat's theme cache after
+installing or changing a custom theme. The shared [Rex key bindings](home/.config/rex/init.lua)
+come from matching configs on both machines; check modifiers on the actual
+client and keep connection settings in Rex.
 
 ## Agent and remote workflows
 
-Use the same tool ownership rules for agent-launched commands. Verify the
-runner's real environment when command resolution differs from an interactive
-shell. Find personal skill sources in the separate skills repository and
-follow each harness's discovery rules. Let upstream tooling own bundled
-skills, hooks, and plugins.
+Use the same tool ownership rules for agent-launched commands. Put required
+paths in the runner's environment and verify ownership and project version
+selection there and in a fresh interactive shell. Interactive activation
+can improve completion and prompt behavior; it shouldn't be a prerequisite
+for automation.
+
+Link each personally authored skill directory from the
+[skills repository](https://github.com/console-craft/skills) into the intended
+harness discovery directory. Keep each discovery directory available for
+other owners. Use upstream setup or the harness plugin mechanism for bundled
+skills, hooks, and plugins; inspect hook changes through the harness's trust
+mechanism.
 
 Keep SSH aliases, key selection, tailnet details, application connections,
 and any fleet inventory in local or private configuration. Use SSH for

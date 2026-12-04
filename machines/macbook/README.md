@@ -26,9 +26,11 @@ separate renderer when needed.
 
 Use Hunk for interactive Git paging and split review. The [local Git
 reference](home/.gitconfig) contains the Hunk settings to merge with common
-Git preferences when Hunk is available. The [home references](home) also
-include WezTerm, Rex key bindings, Zed appearance and editor preferences,
-Hunk's theme, and selected btop and Fastfetch display settings.
+Git preferences when Hunk is available, including the MacBook's expanded
+diff context. Use the [shared Rex bindings](../../common/home/.config/rex/init.lua).
+The [MacBook home references](home) include WezTerm, Zed appearance and
+editor preferences, Hunk's Gruvcraft theme, and selected btop and Fastfetch
+display settings.
 
 ## Agents and remote work
 
@@ -39,12 +41,13 @@ Hunk's theme, and selected btop and Fastfetch display settings.
   `playwright-cli install --skills=agents --global`. Check the help for the
   installed commands before setup and review any hook changes. Keep Codex's
   app-managed settings and the shell's private environment loader local.
-- The ThinkPad hosts the primary development environment. The MacBook uses
-  Tailscale for private reachability, T3 Code with Codex for remote agent work,
-  Rex for remote terminals, and SSH or Zed as appropriate for shell and editor
-  work. Keep each connection and authentication record in its owning app or
-  private configuration. The public references include the Rex key bindings
-  and Zed preferences, with account and remote settings managed locally.
+- The [ThinkPad](../thinkpad/README.md) hosts the primary development
+  environment. The MacBook reaches it privately over Tailscale and uses T3
+  Code for remote agent work, Rex for persistent terminals, and SSH or Zed
+  for shell and editor work. Select OpenCode, Codex, or Claude Code in T3 for
+  the work at hand. Keep each connection and authentication record in its
+  owning app or private configuration. The MacBook acts as a client for
+  this workflow.
 - For a local audit, check command ownership in a fresh shell and the actual
   Codex runner, build a small native target, and check Neovim's providers. For
   an authorized remote check, verify the existing connection and the intended
