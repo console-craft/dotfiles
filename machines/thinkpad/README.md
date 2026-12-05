@@ -132,11 +132,11 @@ make keyless Exa calls serially, and use native search or defer if rate-limited.
   individually in each discovery directory. Run `doop guide` against the
   intended server; use `.doop/config.json` in projects that link a canvas.
 
-The [Doop web trial](https://github.com/doop-design/doop) uses rootless
+[Self-hosted Doop](https://github.com/doop-design/doop) uses rootless
 Docker Compose and embedded Postgres with a persistent data volume. Keep
 it on `http://127.0.0.1:4400`; use SSH loopback forwarding or the browser
-in the existing private XFCE relay for remote access. The trial verified
-canvas and frame creation, live sync connection, PNG upload, and
+in the existing private XFCE relay for remote access. Verified on this
+setup: canvas and frame creation, live sync connection, PNG upload, and
 persistence across container recreation.
 
 Server-side PNG export works with Chromium's sandbox enabled. The Doop
