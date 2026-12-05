@@ -145,7 +145,7 @@ and adds five rules for Chromium sandbox startup. When updating Docker,
 compare the profile with the new defaults and recheck a sandboxed export.
 Keep the host security policy unchanged.
 
-Open **Doop (ThinkPad)** in XFCE to connect to the loopback server. The
+Open **Doop** in XFCE to connect to the loopback server. The
 user-local desktop install uses the verified official amd64 `.deb` payload
 and Ubuntu's WebKitGTK runtime (`libwebkit2gtk-4.1-0`), with `bwrap` and
 `xdg-dbus-proxy`. Local sign-in was verified with WebKit's sandbox enforced.
