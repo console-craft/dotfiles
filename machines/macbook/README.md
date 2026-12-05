@@ -30,7 +30,7 @@ separate renderer when needed.
 Use Hunk for interactive Git paging and split review. The [local Git
 reference](home/.gitconfig) contains the Hunk settings to merge with common
 Git preferences when Hunk is available, including the MacBook's expanded
-diff context. Use the [shared Rex bindings](../../common/home/.config/rex/init.lua).
+diff context.
 The [WezTerm profile](home/.wezterm.lua) uses Gruvbox Dark Soft; the
 [Zed profile](home/.config/zed/settings.json) follows system appearance
 with Gruvcraft Light Soft and Dark Soft. [Hunk](home/.config/hunk/config.toml)
@@ -38,6 +38,20 @@ uses its own Gruvcraft theme. Keep these profiles with their respective
 apps; the [T3 Code import](../../common/README.md#appearance) is separate.
 The [MacBook home references](home) also include btop and Fastfetch display
 settings.
+
+## Keyboard shortcuts
+
+Apply the [macOS Karabiner rules](../../platforms/macos/README.md#desktop)
+alongside the [Zed keymap](home/.config/zed/keymap.json). Zed handles editing
+in the editor and terminal through their native contexts, with additional
+bindings for project items and Markdown copy. The
+[shared Rex bindings](../../common/home/.config/rex/init.lua) and the
+[WezTerm profile](home/.wezterm.lua) already provide Ctrl+Shift+C/V.
+
+When applying, switch between the editor or composer and terminal with
+both panes open in Zed, Codex Desktop, and T3 Code. Test clipboard shortcuts
+and check Ctrl+Z in a disposable local foreground job. Use Ctrl+Shift+Z for
+Undo in the T3 Code composer.
 
 ## Standalone Codex
 

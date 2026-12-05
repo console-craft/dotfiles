@@ -32,10 +32,26 @@ and confirm that a power-source change refreshes the label.
 [Karabiner](home/.config/karabiner/karabiner.json) provides the matching
 window and keyboard conventions. Caps Lock acts as Control when held and
 Escape when tapped. Left Command acts as Command–Option while right Command
-remains Command. The editing shortcuts keep terminal and agent app overrides
-for WezTerm, Rex, and T3 Code. Review the selected profile, keyboard layout,
-app exceptions, and Accessibility permissions locally. Merge the rules into
-the profile in use and preserve app-managed and device-specific settings.
+remains Command. Karabiner sends Command for the
+[shared GUI editing shortcuts](../../common/README.md#keyboard-editing).
+Rex and WezTerm own their terminal bindings. The built-in Terminal app also
+keeps native Ctrl+Z.
+
+- **Zed** owns both sides of the focus switch in its native keymap. Apply the
+  terminal and editor bindings alongside the Karabiner exception.
+- **Codex Desktop** uses Karabiner's focused accessibility role and title.
+  The terminal clipboard rule matches an `AXTextField` titled `Terminal input`.
+  The plain Ctrl keys pass through as Ctrl when the title is missing, blank,
+  or identifies the terminal. Check the composer and terminal values in
+  EventViewer → Variables when applying the rules or after an app update.
+- **T3 Code** uses Ctrl+Shift+A/C/X/V/Z for its native editing actions across
+  the app, while plain Ctrl reaches the terminal. The composer and terminal
+  expose the same focus values to Karabiner on the tested build, so the
+  shifted shortcuts also apply in the composer.
+
+Review the selected profile, keyboard layout, app exceptions, and
+Accessibility permissions locally. Merge the rules into the profile in use
+and preserve app-managed and device-specific settings.
 
 Keep the desktop helper scripts executable. Verify app paths, key routing,
 workspace changes, and bar updates through the live apps when applying.

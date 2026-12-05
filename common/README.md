@@ -47,6 +47,14 @@ The [shell reference](home/.zshrc) assumes the machine has already made its
 tool paths visible. Use the shared [Rex key bindings](home/.config/rex/init.lua)
 with modifiers that work on the actual client. Keep connection settings in Rex.
 
+## Keyboard editing
+
+Use Ctrl+A/C/X/V/Z for select all, copy, cut, paste, and undo on GUI editing
+surfaces. In terminals, preserve the native Ctrl chords, including Ctrl+C
+for interrupt and Ctrl+Z for job suspension. Use Ctrl+Shift+C/V for terminal
+copy and paste. Prefer bindings that follow pane focus when an app contains
+both editing surfaces and a terminal.
+
 ## Appearance
 
 The [Gruvbox Starship palette](home/.config/starship.toml) and
