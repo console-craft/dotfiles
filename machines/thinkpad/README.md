@@ -137,10 +137,19 @@ Docker Compose and embedded Postgres with a persistent data volume. Keep
 it on `http://127.0.0.1:4400`; use SSH loopback forwarding or the browser
 in the existing private XFCE relay for remote access. The trial verified
 canvas and frame creation, live sync connection, PNG upload, and
-persistence across container recreation. Server-side PNG export is
-blocked by Chromium's container sandbox startup. The Linux AppImage
-registration was rolled back because WebKit could not run sandboxed in
-XFCE; use sandboxed Chromium for the trial.
+persistence across container recreation.
+
+Server-side PNG export works with Chromium's sandbox enabled. The Doop
+service uses a seccomp profile that preserves Docker 29.10.1's defaults
+and adds five rules for Chromium sandbox startup. When updating Docker,
+compare the profile with the new defaults and recheck a sandboxed export.
+Keep the host security policy unchanged.
+
+Open **Doop (ThinkPad)** in XFCE to connect to the loopback server. The
+user-local desktop install uses the verified official amd64 `.deb` payload
+and Ubuntu's WebKitGTK runtime (`libwebkit2gtk-4.1-0`), with `bwrap` and
+`xdg-dbus-proxy`. Local sign-in was verified with WebKit's sandbox enforced.
+The native updater and external OAuth were not tested.
 
 ## Remote access, browsers, and desktops
 
