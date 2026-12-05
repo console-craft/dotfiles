@@ -1,0 +1,7 @@
+[tools."http:doop"]
+version = "0.15.0"
+url = "https://registry.npmjs.org/@doop-design/cli/-/cli-{{ version }}.tgz"
+checksum = "sha256:ca346159c3f69afed1c5dbe5fa8f1922060248de1b4bcd36959bf767d4654a03"
+format = "tar.gz"
+strip_components = 1
+rename_exe = { "doop.mjs" = "doop" }

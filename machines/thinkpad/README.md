@@ -110,6 +110,38 @@ in the intended runner. Use Exa for emerging tools, niche projects,
 alternatives, or an independent check. Use one provider for ordinary searches,
 make keyless Exa calls serially, and use native search or defer if rate-limited.
 
+## Design and video tools
+
+- Keep one upstream copy of Anthropic's
+  [`frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design),
+  [Emil Kowalski's web skills](https://github.com/emilkowalski/skills)
+  (including `mobile-native` for mobile web, excluding `animate-expo` and
+  `write-swift`), and the complete
+  [UI UX Pro Max bundle](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+  with its Python helpers, data, and references. Use the individual
+  discovery links described above.
+- Use [HyperFrames Core](https://hyperframes.heygen.com/guides/skills) for
+  video. `~/.local/bin/hyperframes` launches the user-local CLI with an aube
+  dependency lock and Playwright's AppArmor-enabled Chromium. Update the CLI,
+  lockfile, and skill pins together during machine maintenance. Keep
+  dependency verification enabled and recheck a sandboxed render when the
+  browser revision changes.
+- Use the [Doop mise fragment](home/.config/mise/conf.d/design-tools.toml)
+  for the checksum-pinned [Doop CLI](https://doop.design/docs/cli). Link the
+  personal [`doop` skill](https://github.com/console-craft/skills/blob/main/skills/doop/SKILL.md)
+  individually in each discovery directory. Run `doop guide` against the
+  intended server; use `.doop/config.json` in projects that link a canvas.
+
+The [Doop web trial](https://github.com/doop-design/doop) uses rootless
+Docker Compose and embedded Postgres with a persistent data volume. Keep
+it on `http://127.0.0.1:4400`; use SSH loopback forwarding or the browser
+in the existing private XFCE relay for remote access. The trial verified
+canvas and frame creation, live sync connection, PNG upload, and
+persistence across container recreation. Server-side PNG export is
+blocked by Chromium's container sandbox startup. The Linux AppImage
+registration was rolled back because WebKit could not run sandboxed in
+XFCE; use sandboxed Chromium for the trial.
+
 ## Remote access, browsers, and desktops
 
 - The [MacBook](../macbook/README.md) is the main remote client; mobile clients
