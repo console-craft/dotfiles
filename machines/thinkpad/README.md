@@ -135,7 +135,9 @@ make keyless Exa calls serially, and use native search or defer if rate-limited.
 [Self-hosted Doop](https://github.com/doop-design/doop) uses rootless
 Docker Compose and embedded Postgres with a persistent data volume. Keep
 it on `http://127.0.0.1:4400`; use SSH loopback forwarding or the browser
-in the existing private XFCE relay for remote access. Verified on this
+in the existing private XFCE relay for remote access. Share local Doop
+links in chat using `127.0.0.1` rather than `localhost`, and use the
+configured authenticated origin for CLI commands. Verified on this
 setup: canvas and frame creation, live sync connection, PNG upload, and
 persistence across container recreation.
 
