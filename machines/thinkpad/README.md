@@ -69,7 +69,10 @@ bat config enables italics. The [Hunk reference](home/.config/hunk/config.toml) 
 observed automatic layout and GitHub dark theme. Neocraft has its own
 Gruvcraft dark preset. For desktop terminal and editor appearance, follow
 the app and client in use; the MacBook profiles are not host-wide defaults.
-The [shared T3 Code import](../../common/README.md#appearance) is optional.
+For T3 Code terminals, install the [shared Gruvcraft palettes and shell
+helper](../../common/README.md#appearance), then merge the Gruvcraft block
+from the shared zsh reference. New T3 Code terminals start with Gruvcraft
+Dark. The desktop theme itself is selected in the client.
 
 ## Agent work and skills
 

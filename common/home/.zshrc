@@ -81,3 +81,12 @@ fi
 if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
 fi
+
+# Gruvcraft in interactive T3 Code terminals.
+if [[ ${TERM_PROGRAM:-} == t3code && -t 1 ]]; then
+  _gruvcraft_helper="${XDG_CONFIG_HOME:-$HOME/.config}/gruvcraft/t3code-terminal-palette.sh"
+  if [[ -r "$_gruvcraft_helper" ]]; then
+    sh "$_gruvcraft_helper" dark
+  fi
+  unset _gruvcraft_helper
+fi

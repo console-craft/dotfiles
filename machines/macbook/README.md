@@ -31,11 +31,18 @@ Use Hunk for interactive Git paging and split review. The [local Git
 reference](home/.gitconfig) contains the Hunk settings to merge with common
 Git preferences when Hunk is available, including the MacBook's expanded
 diff context.
-The [WezTerm profile](home/.wezterm.lua) uses Gruvbox Dark Soft; the
-[Zed profile](home/.config/zed/settings.json) follows system appearance
+The [WezTerm profile](home/.wezterm.lua) reads the [shared Gruvcraft
+palettes](../../common/README.md#appearance) and follows the Mac’s light or
+dark appearance. Install those same files in Rex through **Settings →
+Themes → Import Theme**. Select **Gruvcraft Light** for light mode and
+**Gruvcraft Dark** for dark mode. Under **Settings → Interface → Panes →
+Customize panes**, enable **Highlight active pane edges** and set
+**Highlight color** to **Blue** so the border follows the selected palette.
+
+The [Zed profile](home/.config/zed/settings.json) follows system appearance
 with Gruvcraft Light Soft and Dark Soft. [Hunk](home/.config/hunk/config.toml)
-uses its own Gruvcraft theme. Keep these profiles with their respective
-apps; the [T3 Code import](../../common/README.md#appearance) is separate.
+uses its own Gruvcraft theme. Apply the [T3 Code theme
+import](../../common/README.md#appearance) in that app’s Appearance settings.
 The [MacBook home references](home) also include btop and Fastfetch display
 settings.
 

@@ -84,10 +84,17 @@ until the first message.
 python3 common/appearance/export-t3code-gruvcraft.py > /tmp/t3code-gruvcraft.json
 ```
 
-To apply the Gruvcraft ANSI palette in a T3 Code terminal, run
-`sh common/appearance/t3code-terminal-palette.sh dark` from the repository
-root in that terminal. Use `light` for the light palette or `reset` to restore
-the stock colors. This affects the current terminal only.
+The [dark](appearance/Gruvcraft%20Dark) and [light](appearance/Gruvcraft%20Light)
+Ghostty-format palettes supply the same sixteen ANSI colors to T3 Code,
+Rex, and WezTerm. Copy both files into `${XDG_CONFIG_HOME:-$HOME/.config}/gruvcraft/`
+on the T3 Code shell host and on the Mac that runs the desktop terminals.
+
+For T3 Code, copy [`t3code-terminal-palette.sh`](appearance/t3code-terminal-palette.sh)
+into the same directory on the shell host and merge the Gruvcraft block
+from the [zsh reference](home/.zshrc) into its interactive zsh configuration.
+New T3 Code shells start with the dark palette. The helper also accepts
+`light` and `reset` for the current terminal. See the [MacBook appearance
+settings](../machines/macbook/README.md#appearance-and-review) for Rex and WezTerm.
 
 ## Agent and remote workflows
 
