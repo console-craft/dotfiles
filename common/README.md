@@ -65,14 +65,29 @@ Gruvcraft colorscheme. Terminal, editor, and Hunk presets can differ by
 machine; see the [MacBook](../machines/macbook/README.md#appearance-and-review)
 and [ThinkPad](../machines/thinkpad/README.md#appearance-and-review) choices.
 
-[Gruvcraft for T3 Code](appearance/t3code-gruvcraft.json) is an optional,
-light/dark JSON import for the stock desktop and web UI. Import it from
-**Settings → Appearance → Themes**. It sets UI colors, dark Markdown and
-diff tints, and terminal default colors. The dark CSS uses app selectors
-that can change between releases; verify the appearance when importing.
-The separate [patch-t3code skill](https://github.com/console-craft/skills/blob/main/skills/patch-t3code/SKILL.md)
-owns the optional custom-build workflow for syntax highlighting and the
-terminal ANSI palette.
+[Gruvcraft for T3 Code](appearance/t3code-gruvcraft.json) sets light and dark
+UI colors, syntax highlighting, chat Markdown, and terminal surface colors.
+The [companion WebP](appearance/t3code-gruvcraft.webp) appears in new threads
+until the first message.
+
+- On a T3 Code host that publishes environment themes, copy the JSON and
+  WebP together into its `themes/` directory, typically
+  `~/.t3/userdata/themes/`. Select the published theme in **Settings →
+  Appearance**. An existing locally imported Gruvcraft theme with the same
+  ID takes precedence.
+- For a local desktop import, run the command below from the repository root.
+  Import the result from **Settings → Appearance → Import theme** and choose
+  **Update existing** if Gruvcraft is already installed. This packages the
+  wallpaper for the import dialog.
+
+```sh
+python3 common/appearance/export-t3code-gruvcraft.py > /tmp/t3code-gruvcraft.json
+```
+
+To apply the Gruvcraft ANSI palette in a T3 Code terminal, run
+`sh common/appearance/t3code-terminal-palette.sh dark` from the repository
+root in that terminal. Use `light` for the light palette or `reset` to restore
+the stock colors. This affects the current terminal only.
 
 ## Agent and remote workflows
 

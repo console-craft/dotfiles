@@ -131,5 +131,389 @@
       "terminalScrollbarHover": "oklch(0.703524 0.00497 344.972)"
     }
   },
-  "css": "/* Gruvware — dark appearance only. Light colors come from the theme palette. */\n:root.dark {\n  --gruvware-ink: #e6d5ae;\n  --gruvware-orange: #eead83;\n  --gruvware-green: #bac584;\n  --gruvware-red: #de9880;\n  --gruvware-teal: #7daea3;\n}\n\n/* Markdown in chat and file previews. */\n:root.dark .chat-markdown :is(a, .chat-markdown-file-link) {\n  --context-chip-ink: var(--gruvware-teal);\n  color: var(--gruvware-teal);\n}\n:root.dark .chat-markdown :not(pre) > code { color: var(--gruvware-green); }\n:root.dark .chat-markdown li::marker { color: var(--gruvware-orange); }\n:root.dark .chat-markdown h1 { color: #d4a599; }\n:root.dark .chat-markdown h2 { color: var(--gruvware-orange); }\n:root.dark .chat-markdown h3 { color: var(--gruvware-red); }\n:root.dark .chat-markdown :is(h4, h5, h6) { color: #d6b37b; }\n\n/* Grouped project names, side-chat titles, and PR list titles. */\n:root.dark [data-testid=\"sidebar-project-folder\"] span[class~=\"text-sidebar-foreground/90\"],\n:root.dark [data-side-chat-pane] > div:first-child > span.truncate,\n:root.dark [data-pull-request-key] span.min-w-0.truncate.text-sm {\n  color: var(--gruvware-ink);\n}\n\n/* Workspace titlebar controls; leave disabled controls dimmed. */\n:root.dark [data-workspace-titlebar-controls]\n  :is([data-slot=\"toggle\"], [data-slot=\"tooltip-trigger\"]):not(:disabled, [aria-disabled=\"true\"]) {\n  --control-icon-color: var(--gruvware-ink);\n  color: var(--gruvware-ink);\n}\n\n/* Working / Setting up / Goal, and Done. Leave the snooze wake time alone. */\n:root.dark [data-thread-item] span.inline-flex.text-info-foreground:not(.tabular-nums) {\n  color: var(--gruvware-orange);\n}\n:root.dark [data-thread-item] span.inline-flex.text-success-foreground {\n  color: var(--gruvware-green);\n}\n\n/* Project monograms. The stock SVG carries the color as a utility class. */\n:root.dark [data-slot=\"project-monogram\"] svg[class~=\"dark:text-gray-400\"] { color: #bdae93; }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-red-400\"], [class~=\"dark:text-pink-400\"], [class~=\"dark:text-rose-400\"]\n) { color: var(--gruvware-red); }\n:root.dark [data-slot=\"project-monogram\"] svg[class~=\"dark:text-orange-400\"] { color: var(--gruvware-orange); }\n:root.dark [data-slot=\"project-monogram\"] svg[class~=\"dark:text-amber-400\"] { color: #ca9a70; }\n:root.dark [data-slot=\"project-monogram\"] svg[class~=\"dark:text-yellow-400\"] { color: #d6b37b; }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-lime-400\"], [class~=\"dark:text-green-400\"]\n) { color: var(--gruvware-green); }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-emerald-400\"], [class~=\"dark:text-teal-400\"], [class~=\"dark:text-cyan-400\"]\n) { color: #b2ba8e; }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-sky-400\"], [class~=\"dark:text-blue-400\"], [class~=\"dark:text-indigo-400\"]\n) { color: #adb79d; }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-violet-400\"], [class~=\"dark:text-purple-400\"], [class~=\"dark:text-fuchsia-400\"]\n) { color: #d4a599; }\n\n/* Inherited diff and file-tree colors. Respect the Blue–Orange diff setting. */\n:root.dark:not([data-diff-color-scheme=\"blue-orange\"]) {\n  --diff-addition-foreground: var(--gruvware-green);\n  --diff-deletion-foreground: var(--gruvware-red);\n  --diff-added-icon: var(--diff-addition-foreground);\n  --diff-modified-icon: var(--gruvware-teal);\n  --diffs-addition-color-override: var(--diff-addition-foreground);\n  --diffs-deletion-color-override: var(--diff-deletion-foreground);\n  --trees-status-added-override: var(--diff-addition-foreground);\n  --trees-status-untracked-override: var(--diff-addition-foreground);\n  --trees-status-deleted-override: var(--diff-deletion-foreground);\n}\n\n/* Dark diff backgrounds. Leave the Blue–Orange preset alone. */\n:root.dark:not([data-diff-color-scheme=\"blue-orange\"]) diffs-container {\n  --diff-addition: #bac584;\n  --diff-deletion: #de9880;\n}\n"
+  "syntax": {
+    "light": {
+      "attribute": {
+        "color": "#3c3836",
+        "font_weight": 700
+      },
+      "attribute.jsx": {
+        "color": "#3c3836",
+        "font_weight": 700
+      },
+      "boolean": {
+        "color": "#a04b32"
+      },
+      "comment": {
+        "color": "#706358"
+      },
+      "comment.doc": {
+        "color": "#706358"
+      },
+      "constant": {
+        "color": "#805b38"
+      },
+      "constant.builtin": {
+        "color": "#a04b32"
+      },
+      "constructor": {
+        "color": "#805b38"
+      },
+      "diff.minus": {
+        "color": "#9d0006"
+      },
+      "diff.plus": {
+        "color": "#79740e"
+      },
+      "embedded": {
+        "color": "#3c3836"
+      },
+      "emphasis": {
+        "color": "#3c3836",
+        "font_style": "italic"
+      },
+      "emphasis.strong": {
+        "color": "#3c3836",
+        "font_weight": 700
+      },
+      "enum": {
+        "color": "#4f453b"
+      },
+      "foreground": {
+        "color": "#3c3836"
+      },
+      "function": {
+        "color": "#5c6b43",
+        "font_weight": 700
+      },
+      "function.method": {
+        "color": "#606b29"
+      },
+      "hint": {
+        "color": "#5c6b56"
+      },
+      "keyword": {
+        "color": "#3c3836"
+      },
+      "keyword.import": {
+        "color": "#8c574b",
+        "font_weight": 700
+      },
+      "keyword.jsdoc": {
+        "color": "#706358"
+      },
+      "label": {
+        "color": "#3c3836"
+      },
+      "link_text": {
+        "color": "#606b29",
+        "font_style": "italic"
+      },
+      "link_uri": {
+        "color": "#3c3836"
+      },
+      "namespace": {
+        "color": "#805b38"
+      },
+      "number": {
+        "color": "#a04b32"
+      },
+      "operator": {
+        "color": "#3c3836"
+      },
+      "predictive": {
+        "color": "#6a6555",
+        "font_style": "italic"
+      },
+      "preproc": {
+        "color": "#8c574b",
+        "font_weight": 700
+      },
+      "primary": {
+        "color": "#3c3836"
+      },
+      "property": {
+        "color": "#3c3836"
+      },
+      "property.json_key": {
+        "color": "#3c3836"
+      },
+      "punctuation": {
+        "color": "#8c552f"
+      },
+      "punctuation.bracket": {
+        "color": "#805b38"
+      },
+      "punctuation.bracket.html": {
+        "color": "#8c552f"
+      },
+      "punctuation.bracket.jsx": {
+        "color": "#8c552f"
+      },
+      "punctuation.delimiter": {
+        "color": "#8c552f"
+      },
+      "punctuation.delimiter.html": {
+        "color": "#8c552f"
+      },
+      "punctuation.delimiter.jsx": {
+        "color": "#8c552f"
+      },
+      "punctuation.list_marker": {
+        "color": "#805b38"
+      },
+      "punctuation.markup": {
+        "color": "#8c552f"
+      },
+      "punctuation.special": {
+        "color": "#606b29"
+      },
+      "selector": {
+        "color": "#805b38"
+      },
+      "selector.pseudo": {
+        "color": "#606b29"
+      },
+      "string": {
+        "color": "#62691c"
+      },
+      "string.escape": {
+        "color": "#3c3836"
+      },
+      "string.regex": {
+        "color": "#3c3836"
+      },
+      "string.special": {
+        "color": "#3c3836"
+      },
+      "string.special.symbol": {
+        "color": "#3c3836"
+      },
+      "tag": {
+        "color": "#8c552f",
+        "font_weight": 700
+      },
+      "tag.doctype": {
+        "color": "#8c574b",
+        "font_weight": 700
+      },
+      "text.literal": {
+        "color": "#62691c"
+      },
+      "title": {
+        "color": "#4f453b",
+        "font_weight": 700
+      },
+      "type": {
+        "color": "#4f453b"
+      },
+      "type.builtin": {
+        "color": "#3c3836"
+      },
+      "variable": {
+        "color": "#805b38"
+      },
+      "variable.parameter": {
+        "color": "#805b38"
+      },
+      "variable.special": {
+        "color": "#805b38"
+      },
+      "variant": {
+        "color": "#3c3836"
+      }
+    },
+    "dark": {
+      "attribute": {
+        "color": "#d4be98",
+        "font_weight": 700
+      },
+      "attribute.jsx": {
+        "color": "#d4be98",
+        "font_weight": 700
+      },
+      "boolean": {
+        "color": "#de9880"
+      },
+      "comment": {
+        "color": "#8b7d71"
+      },
+      "comment.doc": {
+        "color": "#8b7d71"
+      },
+      "constant": {
+        "color": "#d6b37b"
+      },
+      "constant.builtin": {
+        "color": "#de9880"
+      },
+      "constructor": {
+        "color": "#d6b37b"
+      },
+      "diff.minus": {
+        "color": "#fb4934"
+      },
+      "diff.plus": {
+        "color": "#b8bb26"
+      },
+      "embedded": {
+        "color": "#d4be98"
+      },
+      "emphasis": {
+        "color": "#d4be98",
+        "font_style": "italic"
+      },
+      "emphasis.strong": {
+        "color": "#d4be98",
+        "font_weight": 700
+      },
+      "enum": {
+        "color": "#e6d5ae"
+      },
+      "foreground": {
+        "color": "#d4be98"
+      },
+      "function": {
+        "color": "#adb79d",
+        "font_weight": 700
+      },
+      "function.method": {
+        "color": "#b2ba8e"
+      },
+      "hint": {
+        "color": "#8c957d"
+      },
+      "keyword": {
+        "color": "#d4be98"
+      },
+      "keyword.import": {
+        "color": "#d4a599",
+        "font_weight": 700
+      },
+      "keyword.jsdoc": {
+        "color": "#8b7d71"
+      },
+      "label": {
+        "color": "#d4be98"
+      },
+      "link_text": {
+        "color": "#b2ba8e",
+        "font_style": "italic"
+      },
+      "link_uri": {
+        "color": "#d4be98"
+      },
+      "namespace": {
+        "color": "#d6b37b"
+      },
+      "number": {
+        "color": "#de9880"
+      },
+      "operator": {
+        "color": "#d4be98"
+      },
+      "predictive": {
+        "color": "#717363",
+        "font_style": "italic"
+      },
+      "preproc": {
+        "color": "#d4a599",
+        "font_weight": 700
+      },
+      "primary": {
+        "color": "#d4be98"
+      },
+      "property": {
+        "color": "#d4be98"
+      },
+      "property.json_key": {
+        "color": "#d4be98"
+      },
+      "punctuation": {
+        "color": "#ca9a70"
+      },
+      "punctuation.bracket": {
+        "color": "#d6b37b"
+      },
+      "punctuation.bracket.html": {
+        "color": "#ca9a70"
+      },
+      "punctuation.bracket.jsx": {
+        "color": "#ca9a70"
+      },
+      "punctuation.delimiter": {
+        "color": "#ca9a70"
+      },
+      "punctuation.delimiter.html": {
+        "color": "#ca9a70"
+      },
+      "punctuation.delimiter.jsx": {
+        "color": "#ca9a70"
+      },
+      "punctuation.list_marker": {
+        "color": "#d6b37b"
+      },
+      "punctuation.markup": {
+        "color": "#ca9a70"
+      },
+      "punctuation.special": {
+        "color": "#b2ba8e"
+      },
+      "selector": {
+        "color": "#d6b37b"
+      },
+      "selector.pseudo": {
+        "color": "#b2ba8e"
+      },
+      "string": {
+        "color": "#bac584"
+      },
+      "string.escape": {
+        "color": "#d4be98"
+      },
+      "string.regex": {
+        "color": "#d4be98"
+      },
+      "string.special": {
+        "color": "#d4be98"
+      },
+      "string.special.symbol": {
+        "color": "#d4be98"
+      },
+      "tag": {
+        "color": "#ca9a70",
+        "font_weight": 700
+      },
+      "tag.doctype": {
+        "color": "#d4a599",
+        "font_weight": 700
+      },
+      "text.literal": {
+        "color": "#bac584"
+      },
+      "title": {
+        "color": "#e6d5ae",
+        "font_weight": 700
+      },
+      "type": {
+        "color": "#e6d5ae"
+      },
+      "type.builtin": {
+        "color": "#d4be98"
+      },
+      "variable": {
+        "color": "#d6b37b"
+      },
+      "variable.parameter": {
+        "color": "#d6b37b"
+      },
+      "variable.special": {
+        "color": "#d6b37b"
+      },
+      "variant": {
+        "color": "#d4be98"
+      }
+    }
+  },
+  "css": "/* Custom dark UI colors. */\n:root.dark {\n  --gruvware-orange: #eead83;\n  --gruvware-green: #bac584;\n  --gruvware-red: #de9880;\n  --gruvware-teal: #7daea3;\n}\n\n/* Rendered Markdown shares Gruvcraft's syntax hues. */\n.chat-markdown {\n  --gruvcraft-link: #0b5b6b;\n  --gruvcraft-inline-code: #62691c;\n  --gruvcraft-heading-1: #784b40;\n  --gruvcraft-heading-2: #7c4706;\n  --gruvcraft-heading-3: #8a402b;\n  --gruvcraft-heading-rest: #704f31;\n  --gruvcraft-quote: #5f534a;\n  --gruvcraft-table-heading: #3c3836;\n  --gruvcraft-tip: #4d5317;\n}\n:root.dark .chat-markdown {\n  --gruvcraft-link: #adb79d;\n  --gruvcraft-inline-code: var(--gruvware-green);\n  --gruvcraft-heading-1: #d4a599;\n  --gruvcraft-heading-2: var(--gruvware-orange);\n  --gruvcraft-heading-3: var(--gruvware-red);\n  --gruvcraft-heading-rest: #d6b37b;\n  --gruvcraft-quote: #c5b597;\n  --gruvcraft-table-heading: #d4be98;\n  --gruvcraft-tip: var(--gruvcraft-inline-code);\n}\n\n:root .chat-markdown :is(a, .chat-markdown-file-link) {\n  --context-chip-ink: var(--gruvcraft-link);\n  color: var(--gruvcraft-link);\n}\n:root .chat-markdown a:not(.chat-markdown-file-link, :has([data-slot=\"context-chip-label\"]), [data-markdown-image-link], :hover, :focus-visible) {\n  text-decoration: underline;\n  text-underline-offset: 0.15em;\n}\n/* Include the more specific user-message inline-code rule. */\n:root[data-theme-id] .chat-markdown code:not(pre code) {\n  color: var(--gruvcraft-inline-code);\n}\n:root:not(.dark)[data-theme-id] .chat-markdown code:not(pre code) {\n  background-color: var(--code-background);\n}\n:root .chat-markdown h1 { color: var(--gruvcraft-heading-1); }\n:root .chat-markdown h2 { color: var(--gruvcraft-heading-2); }\n:root .chat-markdown h3 { color: var(--gruvcraft-heading-3); }\n:root .chat-markdown :is(h4, h5, h6) { color: var(--gruvcraft-heading-rest); }\n:root .chat-markdown li::marker { color: var(--gruvcraft-heading-rest); }\n:root .chat-markdown :is(blockquote, tbody td) { color: var(--gruvcraft-quote); }\n:root .chat-markdown thead th { color: var(--gruvcraft-table-heading); }\n\n.chat-markdown [data-markdown-alert] { --gruvcraft-alert: var(--gruvcraft-link); }\n.chat-markdown [data-markdown-alert=\"tip\"] { --gruvcraft-alert: var(--gruvcraft-tip); }\n.chat-markdown [data-markdown-alert=\"important\"] { --gruvcraft-alert: var(--gruvcraft-heading-1); }\n.chat-markdown [data-markdown-alert=\"warning\"] { --gruvcraft-alert: var(--gruvcraft-heading-2); }\n.chat-markdown [data-markdown-alert=\"caution\"] { --gruvcraft-alert: var(--gruvcraft-heading-3); }\n:root .chat-markdown [data-markdown-alert] {\n  border-inline-start-color: color-mix(in srgb, var(--gruvcraft-alert) 65%, transparent);\n}\n:root .chat-markdown [data-markdown-alert-label] { color: var(--gruvcraft-alert); }\n\n/* Working / Setting up / Goal, and Done. Leave the snooze wake time alone. */\n:root.dark [data-thread-item] span.inline-flex.text-info-foreground:not(.tabular-nums) {\n  color: var(--gruvware-orange);\n}\n:root.dark [data-thread-item] span.inline-flex.text-success-foreground {\n  color: var(--gruvware-green);\n}\n\n/* Project monograms. The stock SVG carries the color as a utility class. */\n:root.dark [data-slot=\"project-monogram\"] svg[class~=\"dark:text-gray-400\"] { color: #bdae93; }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-red-400\"], [class~=\"dark:text-pink-400\"], [class~=\"dark:text-rose-400\"]\n) { color: var(--gruvware-red); }\n:root.dark [data-slot=\"project-monogram\"] svg[class~=\"dark:text-orange-400\"] { color: var(--gruvware-orange); }\n:root.dark [data-slot=\"project-monogram\"] svg[class~=\"dark:text-amber-400\"] { color: #ca9a70; }\n:root.dark [data-slot=\"project-monogram\"] svg[class~=\"dark:text-yellow-400\"] { color: #d6b37b; }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-lime-400\"], [class~=\"dark:text-green-400\"]\n) { color: var(--gruvware-green); }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-emerald-400\"], [class~=\"dark:text-teal-400\"], [class~=\"dark:text-cyan-400\"]\n) { color: #b2ba8e; }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-sky-400\"], [class~=\"dark:text-blue-400\"], [class~=\"dark:text-indigo-400\"]\n) { color: #adb79d; }\n:root.dark [data-slot=\"project-monogram\"] svg:is(\n  [class~=\"dark:text-violet-400\"], [class~=\"dark:text-purple-400\"], [class~=\"dark:text-fuchsia-400\"]\n) { color: #d4a599; }\n\n/* Inherited diff and file-tree colors. Respect the Blue–Orange diff setting. */\n:root.dark:not([data-diff-color-scheme=\"blue-orange\"]) {\n  --diff-addition-foreground: var(--gruvware-green);\n  --diff-deletion-foreground: var(--gruvware-red);\n  --diff-added-icon: var(--diff-addition-foreground);\n  --diff-modified-icon: var(--gruvware-teal);\n  --diffs-addition-color-override: var(--diff-addition-foreground);\n  --diffs-deletion-color-override: var(--diff-deletion-foreground);\n  --diffs-modified-color-override: var(--gruvware-teal);\n  --trees-status-added-override: var(--diff-addition-foreground);\n  --trees-status-untracked-override: var(--diff-addition-foreground);\n  --trees-status-deleted-override: var(--diff-deletion-foreground);\n  --trees-status-modified-override: var(--gruvware-teal);\n}\n\n/* File tree hover background. */\n:root.dark file-tree-container {\n  --trees-bg-muted-override: #2a2928;\n}\n\n/* Dark diff backgrounds. Leave the Blue–Orange preset alone. */\n:root.dark:not([data-diff-color-scheme=\"blue-orange\"]) diffs-container {\n  --diff-addition: #bac584;\n  --diff-deletion: #de9880;\n}\n\n/* The New thread heading sits above the composer. Hide the image once a timeline row appears. */\n[data-workspace-area=\"conversation\"]:has(+ [data-chat-composer-overlay] [data-chat-composer-stack] h1:not([data-chat-composer-form] h1)):not(:has([data-timeline-row-id])) {\n  background-image:\n    radial-gradient(ellipse at 50% 52%, color-mix(in srgb, var(--background) 90%, transparent) 12%, color-mix(in srgb, var(--background) 48%, transparent) 92%),\n    var(--theme-background-image);\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: cover;\n}\n"
 }
