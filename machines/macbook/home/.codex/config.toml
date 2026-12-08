@@ -1,4 +1,4 @@
 # Model defaults to merge into the machine-local Codex configuration.
+# Leave service_tier unset so Codex uses standard speed.
 model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
-service_tier = "fast"

@@ -8,6 +8,9 @@ tool or owner. Preserve the [legacy layout](https://github.com/console-craft/dot
 and the existing work WSL symlinks until a separate environment migration is
 authorized.
 
+Docs and references describe the current or intended state. Leave history,
+change logs, and rollout narratives to Git, pull requests, and threads.
+
 ## Audit
 
 1. Inspect the active configuration sources, symlink destinations, package

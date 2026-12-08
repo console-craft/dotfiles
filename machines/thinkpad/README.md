@@ -27,10 +27,10 @@ Start with the [common preferences](../../common/README.md) and
 | Owner | ThinkPad responsibilities |
 | --- | --- |
 | Distribution packages | Zsh, Git, GitHub CLI, native utilities and build dependencies. Local `bat` and `fd` names resolve to packaged `batcat` and `fdfind`. |
-| mise | Node.js, Bun, pnpm, Go, Temurin Java, Neovim, Tree-sitter, OpenCode, and supported standalone tools such as Playwright CLI and screen-relay. |
+| mise | Node.js, Bun, pnpm, Go, Temurin Java, Neovim, Tree-sitter, and supported standalone tools such as Playwright CLI and screen-relay. |
 | uv | Python interpreters, project environments, and isolated tools. The development account's `python` and `python3` lead to uv-managed Python; Ubuntu tools retain their system Python. |
 | rustup | Rust and Cargo, with project toolchain overrides where declared. |
-| Native or upstream installers | T3 Code, Codex, Claude Code, Rex, and the current user-local Hunk installation. |
+| Native or upstream installers | T3 Code, Codex, Claude Code, Rex, and a user-local Hunk installation. |
 | Docker packages and user service | Rootless Docker for development, with Compose and Buildx. |
 
 Use the project's declared versions and lockfiles. The ThinkPad uses mise's
@@ -76,10 +76,11 @@ Dark. The desktop theme itself is selected in the client.
 
 ## Agent work and skills
 
-T3 Code is the control plane. It starts and manages **OpenCode, Codex, and
-Claude Code** for individual threads. OpenCode is an established general-purpose
-option; choose the harness, model, and reasoning effort for the task. Leave
-independent harness servers off unless a separate workflow needs one.
+T3 Code is the control plane. It starts and manages native **Claude Code and
+Codex** for individual threads; choose the harness, model, and reasoning
+effort for the task. New threads default to Claude Code with Opus at high
+effort and standard speed. Leave independent harness servers off unless a
+separate workflow needs one.
 
 The coordinator stays focused on decisions, priorities, and results. Queue
 substantial work as visible top-level T3 threads: repository work in its
@@ -89,28 +90,49 @@ concurrent repository changes in Git worktrees when needed. The Operator
 acts within the development account and escalates administrative work to
 the administrator.
 
-Link personal skills individually in `~/.agents/skills/` for OpenCode and
-Codex. Expose the intended subset in `~/.claude/skills/` through individual
-links. Verify discovery in each harness when changing it.
-Rex and Playwright CLI have upstream-managed skill directories; screen-relay's
-skill links to its installed package.
+Link personal skills individually in `~/.agents/skills/`, where Codex
+discovers them. Expose the intended subset to Claude Code through individual
+links in `~/.claude/skills/` that point at the `~/.agents/skills/` entries.
+Verify discovery in each harness when changing it. Rex and Playwright CLI
+have upstream-managed skill directories; screen-relay's skill links to its
+installed package.
+
+### Shared instructions
 
 Follow the [shared agent guidance](../../common/agent-workflows.md) for
-personality, workflow composition, and personal model usage. Keep the
-ThinkPad's existing instruction loaders. OpenCode loads the shared files
-through the `instructions` array in its global config, Claude Code through
-rules, and Codex through a trusted startup hook. Apply the personal model
-policy through each harness's existing settings. Keep the machine policy,
-provider mappings, authentication, and hook trust local.
+personality, workflow composition, and personal model usage. Both harnesses
+load it from `~/.agents/instructions/`:
 
-Merge the [OpenCode search settings](home/.config/opencode/opencode.json)
-into its user config. Keep TinyFish for ordinary OpenCode searches and the
-other harnesses' native search. The keyless `exa` server uses
-[OpenCode V2's `mcp.servers`](https://opencode.ai/docs/mcp-servers#remote)
-with OAuth off and direct tools. Verify `web_search_exa` and `web_fetch_exa`
-in the intended runner. Use Exa for emerging tools, niche projects,
-alternatives, or an independent check. Use one provider for ordinary searches,
-make keyless Exa calls serially, and use native search or defer if rate-limited.
+| File | Source |
+| --- | --- |
+| `soul.md`, `workflow-composition.md` | Symlinks into the skills checkout's `instructions/` directory. |
+| `model-usage-policy.md` | A machine-local file. Keep it out of public repositories. |
+
+- **Claude Code** loads the two shared files as rules:
+  `~/.claude/rules/soul.md` and `~/.claude/rules/workflow-composition.md`
+  link to the matching `~/.agents/instructions/` entries. Merge the
+  [SessionStart and SubagentStart hooks](home/.claude/settings.json) into
+  `~/.claude/settings.json`; they return the policy as additional context.
+- **Codex** loads all three files through [user hooks](home/.codex/hooks.json)
+  in `~/.codex/hooks.json`: SessionStart prints the shared files and the
+  policy, and SubagentStart prints the policy. After adding or changing a
+  hook, review and trust it with `/hooks` and check it in a fresh session.
+
+Leave Rex's session-start hooks to Rex. Apply the personal model policy
+through each harness's settings. Keep the policy text, provider mappings,
+authentication, and hook trust local.
+
+### Search
+
+Each harness uses its native web search for ordinary searches. Both also
+connect to the keyless `exa` MCP server with only `web_search_exa` and
+`web_fetch_exa` enabled: merge the [Codex fragment](home/.codex/config.toml)
+and register it for Claude Code at user scope with
+`claude mcp add --scope user --transport http exa '<url>'`, using the same
+URL. Verify both tools from each harness's `/mcp` view in the intended
+runner. Use Exa for emerging tools, niche projects, alternatives, or an
+independent check. Use one provider for ordinary searches, make keyless Exa
+calls serially, and use native search or defer if rate-limited.
 
 ## Design and video tools
 
