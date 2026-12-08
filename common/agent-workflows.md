@@ -13,10 +13,8 @@ task and follow the shared guidance on personalization and shareable reviews.
 
 Run Clarify Intent before planning or implementing a change. Proceed when the
 intent is clear and wait for an answer when a consequential question is open.
-After handoff, Superpowers selects and sequences the engineering workflow.
-Ponytail keeps the implementation small within the required planning,
-debugging, testing, review, and verification steps. Follow the requested output
-and browser surface. [Canonical workflow composition](https://github.com/console-craft/skills/blob/main/instructions/workflow-composition.md)
+After handoff, continue with normal engineering work. Follow the requested
+output and browser surface. [Canonical workflow composition](https://github.com/console-craft/skills/blob/main/instructions/workflow-composition.md)
 
 ## Personal model usage
 
