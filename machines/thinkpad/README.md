@@ -93,8 +93,7 @@ Link personal skills individually in `~/.agents/skills/` for OpenCode and
 Codex. Expose the intended subset in `~/.claude/skills/` through individual
 links. Verify discovery in each harness when changing it.
 Rex and Playwright CLI have upstream-managed skill directories; screen-relay's
-skill links to its installed package. Superpowers and Ponytail are
-harness-managed plugins.
+skill links to its installed package.
 
 Follow the [shared agent guidance](../../common/agent-workflows.md) for
 personality, workflow composition, and personal model usage. Keep the

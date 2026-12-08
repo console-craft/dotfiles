@@ -82,8 +82,7 @@ against the project pin from the same runner. Where you control the runner's
 PATH, prefer mise shims ahead of concrete runtime directories.
 
 Symlink personal skill directories individually into `~/.agents/skills`.
-Install Superpowers through the official Codex marketplace and Ponytail
-through its upstream marketplace. Use `rex skill setup --agent codex` and
+Use `rex skill setup --agent codex` and
 `playwright-cli install --skills=agents --global` for their upstream-managed
 skills. For Codex outside a Rex terminal, expose the signed CLI shipped in
 `Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex` on PATH. This Mac
