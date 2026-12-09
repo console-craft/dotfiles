@@ -11,7 +11,7 @@ _mac_toolchain_path() {
     fi
   done
 
-  # Discard former manager paths inherited from apps launched before the cutover.
+  # Drop inherited nvm, standalone Bun and pnpm, and global Vite+ paths so they cannot shadow the intended owners.
   remaining="${PATH:-}"
   while [ -n "$remaining" ]; do
     entry="${remaining%%:*}"

@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq --rawfile policy \"$HOME/.agents/instructions/model-usage-policy.md\" '{hookSpecificOutput: {hookEventName: .hook_event_name, additionalContext: $policy}}'"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq --rawfile policy \"$HOME/.agents/instructions/model-usage-policy.md\" '{hookSpecificOutput: {hookEventName: .hook_event_name, additionalContext: $policy}}'"
+          }
+        ]
+      }
+    ]
+  }
+}

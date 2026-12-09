@@ -21,10 +21,10 @@ themes are linked from [common appearance](common/README.md#appearance).
 The MacBook references cover the desktop and remote client. The ThinkPad
 references cover the primary development and agent host.
 
-`main` now contains the agent-first layout. The
+`main` holds the agent-first layout. The
 [`legacy-dotfiles` branch](https://github.com/console-craft/dotfiles/tree/legacy-dotfiles)
-preserves the original layout. The work WSL checkout tracks that branch at
-its existing location, where its symlinks continue to work.
+holds the symlink layout that the work WSL checkout tracks at its existing
+location.
 
 ## Repository ownership
 

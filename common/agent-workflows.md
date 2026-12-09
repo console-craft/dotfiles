@@ -18,14 +18,13 @@ output and browser surface. [Canonical workflow composition](https://github.com/
 
 ## Personal model usage
 
-Use the current GPT Sol with high reasoning and Fast speed as the routine
-starting point where the harness supports it. Fast is authorized on personal
-machines. Adjust reasoning effort to the task, select a lighter model when it
-can meet the quality bar, and use Standard speed when beneficial. Apply the
-same policy to any delegated work.
+Use the latest stable GPT Sol or Claude Opus with high reasoning and standard
+speed as the routine starting point. Adjust reasoning effort to the task,
+select a lighter model when it can meet the quality bar, and keep delegation
+minimal. Apply the same policy to any delegated work.
 
-Get explicit authorization before using Astra, Ultrafast, another exceptionally
-expensive model or mode, or a fallback that incurs API charges. If no suitable
+Get explicit authorization before using a faster speed, Astra, Fable, another
+exceptionally expensive model or mode, or a fallback that incurs API charges. If no suitable
 authorized option is available, surface the limitation. Each personal machine
 owns its model IDs, provider mappings, and native configuration.
 

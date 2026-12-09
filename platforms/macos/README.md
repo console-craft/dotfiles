@@ -12,9 +12,9 @@ Use `.zshenv` for quiet PATH setup, including mise shims for shells without
 a prompt. Reapply the intended path order in `.zprofile` after Homebrew
 shell initialization. A [Bash startup fragment](home/.bashrc) makes the same
 paths available to Bash when Bash reads that file. Keep interactive mise
-activation in `.zshrc`. The PATH helper filters inherited paths from former
-nvm, Bun, standalone pnpm, and Vite+ installs so they cannot fill gaps in the
-active toolchain. GUI apps and direct command runners can inherit a different
+activation in `.zshrc`. The PATH helper drops inherited nvm, standalone Bun
+and pnpm, and global Vite+ paths so they cannot fill gaps in the active
+toolchain. GUI apps and direct command runners can inherit a different
 environment. Verify them directly after changes.
 
 ## Desktop

@@ -70,8 +70,9 @@ and its model policy. Consult the canonical sources when revising it.
 Keep project-specific instructions with their projects.
 
 Merge the [native model defaults](home/.codex/config.toml) into the local
-`~/.codex/config.toml`. Verify the effective model, reasoning effort, speed,
-and loaded instructions in a fresh session. The MacBook is the secondary
+`~/.codex/config.toml`, removing any local `service_tier` so Codex runs at
+standard speed. Verify the effective model, reasoning effort, speed, and
+loaded instructions in a fresh session. The MacBook is the secondary
 development workstation for native macOS, Apple Silicon, computer use, and
 independent tasks. Persistent multi-harness orchestration lives on the ThinkPad.
 
@@ -110,8 +111,8 @@ definitions and trust decisions local to the owning app or plugin.
 
 The MacBook acts as the client for the [ThinkPad](../thinkpad/README.md).
 Use Tailscale for private reachability, T3 Code for remote agent work, Rex for
-persistent terminals, and SSH or Zed for shell and editor work. Select OpenCode,
-Codex, or Claude Code in T3 for the work at hand. Keep connection details in
+persistent terminals, and SSH or Zed for shell and editor work. Select Claude
+Code or Codex in T3 for the work at hand. Keep connection details in
 their owning app or private settings. For a local audit, check command
 ownership in a fresh shell and the actual Codex runner, build a small native
 target, and verify Neovim's providers. Check remote access against the intended

@@ -2,7 +2,7 @@
 
 The work WSL checkout tracks
 [`legacy-dotfiles`](https://github.com/console-craft/dotfiles/tree/legacy-dotfiles)
-at its existing location. The existing symlinks still resolve in that layout.
+at its existing location, and its symlinks resolve into that layout.
 Keep that checkout on `legacy-dotfiles` until a separate WSL environment
 migration is authorized. Use `main` for the agent-first references.
 
